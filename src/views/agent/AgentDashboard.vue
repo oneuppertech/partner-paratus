@@ -110,12 +110,7 @@ onMounted(load)
         <div data-aos="fade-up" data-aos-delay="60">
           <StatCard label="Closed" icon="fa-solid fa-circle-xmark" :value="stats.closed" />
         </div>
-        <div data-aos="fade-up" data-aos-delay="120">
-          <StatCard label="Completed" icon="fa-solid fa-circle-check" :value="stats.completed" :hint="`${stats.defaulted} defaulted`" />
-        </div>
-        <div data-aos="fade-up" data-aos-delay="180">
-          <StatCard label="Amount repaid" icon="fa-solid fa-hand-holding-dollar" :value="Number(stats.amount_repaid)" :format="formatNairaShort" :hint="formatCurrency(stats.amount_repaid)" />
-        </div>
+        
       </div>
     </section>
 
