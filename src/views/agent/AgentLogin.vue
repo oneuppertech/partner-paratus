@@ -61,7 +61,7 @@ onMounted(() => AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true }
           Your customers and loans, in one place.
         </h1>
         <p class="mt-5 text-red-100 leading-relaxed" data-aos="fade-right" data-aos-delay="200">
-          Spot loans nearing expiry and download your reports. Need to settle a payment? Message the team straight from the portal.
+          Spot Loans, Credit Facility & PoF and download your reports. Need to settle a payment? Message the team straight from the portal.
         </p>
       </div>
 
