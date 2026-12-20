@@ -154,10 +154,22 @@ const sendEnquiry = () => {
             </div>
             <div class="space-y-3">
               <div v-if="loadingLoans" class="ag-shimmer h-11 w-full"></div>
-              <select v-else v-model="pay.loanId" class="ag-input">
-                <option :value="null">Select a customer loan (optional)</option>
-                <option v-for="l in payableLoans" :key="l.id" :value="l.id">{{ l.label }}</option>
-              </select>
+             <el-select
+  v-else
+  v-model="pay.loanId"
+  placeholder="Select a customer loan (optional)"
+  clearable
+  filterable
+  class="w-full agent-chat-select"
+  popper-class="agent-chat-select-popper"
+>
+  <el-option
+    v-for="l in payableLoans"
+    :key="l.id"
+    :label="l.label"
+    :value="l.id"
+  />
+</el-select>
               <input v-model="pay.amount" type="number" min="0" class="ag-input" placeholder="Payment amount (₦)" />
               <textarea v-model="pay.note" rows="2" class="ag-input resize-none" placeholder="Add a note (optional)"></textarea>
               <button class="ag-btn w-full" @click="sendPayment">
@@ -206,3 +218,43 @@ const sendEnquiry = () => {
     </button>
   </div>
 </template>
+
+<style>
+.agent-chat-select {
+  width: 100%;
+}
+
+.agent-chat-select .el-select__wrapper {
+  min-height: 44px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--ag-line) inset;
+  transition: box-shadow 0.2s ease;
+}
+
+.agent-chat-select .el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--ag-red) inset;
+}
+
+.agent-chat-select .el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--ag-red) inset;
+}
+
+.agent-chat-select .el-select__placeholder {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.agent-chat-select-popper {
+  border-radius: 10px !important;
+}
+
+.agent-chat-select-popper .el-select-dropdown__item.is-selected {
+  color: var(--ag-red);
+  font-weight: 700;
+}
+
+.agent-chat-select-popper .el-select-dropdown__item:hover {
+  background: var(--ag-red-soft);
+}
+</style>

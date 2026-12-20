@@ -84,10 +84,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
                 <p class="text-xs text-[var(--ag-muted)]">Loans</p>
                 <p class="font-semibold mt-0.5">{{ detail.loans.filter((l) => l.loan_type !== 'extension').length }}</p>
               </div>
-              <div class="rounded-xl bg-[var(--ag-bg)] p-3">
-                <p class="text-xs text-[var(--ag-muted)]">Total repaid</p>
-                <p class="font-semibold mt-0.5">{{ formatCurrency(totalRepaid) }}</p>
-              </div>
+              
             </section>
 
             <section>
@@ -113,27 +110,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
                   <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-[var(--ag-muted)] mt-3">
                     <span>Disbursed: <b class="text-[var(--ag-ink)]">{{ formatDate(l.disbursed_at) }}</b></span>
                     <span>Expiry: <b class="text-[var(--ag-ink)]">{{ formatDate(l.expiry_date) }}</b></span>
-                    <span>Tenure: <b class="text-[var(--ag-ink)]">{{ l.tenure_days }} days</b></span>
-                    <span>Repaid: <b class="text-[var(--ag-ink)]">{{ formatCurrency(repaidFor(l.id)) }}</b></span>
                   </div>
                 </div>
               </div>
             </section>
 
-            <section>
-              <span class="ag-bar"></span>
-              <h3 class="font-extrabold">Repayments</h3>
-              <p v-if="!detail.repayments.length" class="text-sm text-[var(--ag-muted)] mt-2">No repayments recorded yet.</p>
-              <ul v-else class="mt-3 divide-y divide-[var(--ag-line)]">
-                <li v-for="r in detail.repayments" :key="r.id" class="py-3 flex items-center justify-between text-sm">
-                  <div>
-                    <p class="font-semibold">{{ formatCurrency(r.amount) }}</p>
-                    <p class="text-xs text-[var(--ag-muted)]">{{ r.method || 'Payment' }}</p>
-                  </div>
-                  <span class="text-xs text-[var(--ag-muted)]">{{ formatDate(r.payment_date) }}</span>
-                </li>
-              </ul>
-            </section>
+           
           </template>
         </div>
       </aside>

@@ -147,7 +147,6 @@ onMounted(load)
                 <th>Repaid</th>
                 <th>Rate</th>
                 <th>Disbursed</th>
-                <th>Duration</th>
                 <th>Expiry</th>
                 <th>Status</th>
               </tr>
@@ -175,7 +174,6 @@ onMounted(load)
                   <td>{{ formatCurrency(l.amount_repaid) }}</td>
                   <td>{{ l.agreed_rate != null ? Number(l.agreed_rate).toFixed(1) : '0.0' }}%</td>
                   <td>{{ formatDate(l.disbursed_at) }}</td>
-                  <td>{{ l.tenure_days }} days</td>
                   <td>{{ formatDate(l.expiry_date) }}</td>
                   <td>
                     <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" :class="badgeClass[getStatusBadge(l).color]">
