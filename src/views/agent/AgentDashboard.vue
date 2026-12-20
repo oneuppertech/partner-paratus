@@ -171,9 +171,19 @@ onMounted(load)
           <h2 class="font-extrabold">Loan report</h2>
           <p class="text-sm text-[var(--ag-muted)] mt-1">Download every loan assigned to you, filtered by status.</p>
         </div>
-        <select v-model="reportStatus" class="ag-input !w-48" aria-label="Status">
-          <option v-for="s in STATUS_FILTERS" :key="s" :value="s">{{ s }}</option>
-        </select>
+        <el-select
+  v-model="reportStatus"
+  placeholder="Filter by status"
+  class="!w-48 dashboard-report-select"
+  aria-label="Loan report status"
+>
+  <el-option
+    v-for="s in STATUS_FILTERS"
+    :key="s"
+    :label="s"
+    :value="s"
+  />
+</el-select>
         <button class="ag-btn-ghost" :disabled="!!reportBusy" @click="runReport('excel')">
           <i :class="reportBusy === 'excel' ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-file-excel'"></i> Excel
         </button>
@@ -184,3 +194,24 @@ onMounted(load)
     </section>
   </div>
 </template>
+
+<style>
+.dashboard-report-select .el-select__wrapper {
+  min-height: 42px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--ag-line) inset;
+}
+
+.dashboard-report-select .el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--ag-red) inset;
+}
+
+.dashboard-report-select .el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--ag-red) inset;
+}
+
+.dashboard-report-select .el-select-dropdown__item.is-selected {
+  color: var(--ag-red);
+  font-weight: 700;
+}
+</style>
