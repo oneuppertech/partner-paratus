@@ -144,7 +144,6 @@ onMounted(load)
                 <th>Account no.</th>
                 <th>Bank</th>
                 <th>Loan amount</th>
-                <th>Repaid</th>
                 <th>Rate</th>
                 <th>Disbursed</th>
                 <th>Expiry</th>
@@ -171,7 +170,6 @@ onMounted(load)
                   <td>{{ l.customer_account_number || 'N/A' }}</td>
                   <td>{{ l.facility_name || 'N/A' }}</td>
                   <td class="font-semibold">{{ formatCurrency(l.loan_amount) }}</td>
-                  <td>{{ formatCurrency(l.amount_repaid) }}</td>
                   <td>{{ l.agreed_rate != null ? Number(l.agreed_rate).toFixed(1) : '0.0' }}%</td>
                   <td>{{ formatDate(l.disbursed_at) }}</td>
                   <td>{{ formatDate(l.expiry_date) }}</td>
