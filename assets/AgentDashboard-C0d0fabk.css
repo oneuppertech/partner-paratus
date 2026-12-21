@@ -1,0 +1,1 @@
+.dashboard-report-select .el-select__wrapper{min-height:42px;border-radius:10px;box-shadow:0 0 0 1px var(--ag-line) inset}.dashboard-report-select .el-select__wrapper:hover,.dashboard-report-select .el-select__wrapper.is-focused{box-shadow:0 0 0 1px var(--ag-red) inset}.dashboard-report-select .el-select-dropdown__item.is-selected{color:var(--ag-red);font-weight:700}
